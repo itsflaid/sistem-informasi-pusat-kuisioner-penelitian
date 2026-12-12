@@ -13,7 +13,11 @@
                     <div class="card-body p-4 p-md-5">
                         <p class="display-1 fw-bold text-success mb-2">403</p>
                         <h1 class="h2 fw-bold mb-3">Akses ditolak</h1>
-                        <p class="text-secondary mb-4">Anda tidak memiliki izin untuk membuka halaman ini. Silakan kembali ke beranda atau hubungi administrator jika Anda merasa seharusnya memiliki akses.</p>
+                        @if (isset($exception) && filled($exception->getMessage()))
+                            <p class="text-secondary mb-4">{{ $exception->getMessage() }}</p>
+                        @else
+                            <p class="text-secondary mb-4">Anda tidak memiliki izin untuk membuka halaman ini. Silakan kembali ke beranda atau hubungi administrator jika Anda merasa seharusnya memiliki akses.</p>
+                        @endif
                         <a class="btn btn-primary" href="{{ route('home') }}">Kembali ke beranda</a>
                     </div>
                 </div>

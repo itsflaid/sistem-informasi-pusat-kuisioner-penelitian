@@ -17,7 +17,7 @@ class ProfileUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $rules = [
             'name' => ['required', 'string', 'max:255'],
             'email' => [
                 'required',
@@ -27,8 +27,13 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
-            'study_program' => ['required', 'string', Rule::in(DatabaseSeeder::STUDY_PROGRAMS)],
-            'nim' => ['required', 'string', 'max:30', 'regex:/^[0-9]+$/'],
         ];
+
+        if ($this->user()->role !== 'admin') {
+            $rules['study_program'] = ['required', 'string', Rule::in(DatabaseSeeder::STUDY_PROGRAMS)];
+            $rules['nim'] = ['required', 'string', 'max:30', 'regex:/^[0-9]+$/'];
+        }
+
+        return $rules;
     }
 }

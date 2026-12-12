@@ -36,10 +36,12 @@
                     <dl class="row small mb-0">
                         <dt class="col-sm-4 text-muted">Peran</dt>
                         <dd class="col-sm-8">{{ ucfirst($user->role) }}</dd>
-                        <dt class="col-sm-4 text-muted">Prodi</dt>
-                        <dd class="col-sm-8">{{ $user->study_program }}</dd>
-                        <dt class="col-sm-4 text-muted">NIM</dt>
-                        <dd class="col-sm-8">{{ $user->nim }}</dd>
+                        @if ($user->role !== 'admin')
+                            <dt class="col-sm-4 text-muted">Prodi</dt>
+                            <dd class="col-sm-8">{{ $user->study_program }}</dd>
+                            <dt class="col-sm-4 text-muted">NIM</dt>
+                            <dd class="col-sm-8">{{ $user->nim }}</dd>
+                        @endif
                         <dt class="col-sm-4 text-muted">Status</dt>
                         <dd class="col-sm-8">
                             <x-badge-status status="{{ $user->is_active ? 'active' : 'closed' }}" />
@@ -60,13 +62,15 @@
             </div>
         </div>
 
-        <div class="col-lg-4">
-            <div class="card shadow-sm bg-cream h-100">
-                <div class="card-body p-4">
-                    <h2 class="h5 mb-3">Hapus akun</h2>
-                    @include('profile.partials.delete-user-form')
+        @if ($user->role !== 'admin')
+            <div class="col-lg-4">
+                <div class="card shadow-sm bg-cream h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h5 mb-3">Hapus akun</h2>
+                        @include('profile.partials.delete-user-form')
+                    </div>
                 </div>
             </div>
-        </div>
+        @endif
     </div>
 </x-app-layout>

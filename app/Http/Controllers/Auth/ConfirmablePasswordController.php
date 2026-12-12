@@ -35,6 +35,8 @@ class ConfirmablePasswordController extends Controller
 
         $request->session()->put('auth.password_confirmed_at', time());
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $home = $request->user()->role === 'admin' ? route('admin.dashboard', absolute: false) : route('dashboard', absolute: false);
+
+        return redirect()->intended($home);
     }
 }

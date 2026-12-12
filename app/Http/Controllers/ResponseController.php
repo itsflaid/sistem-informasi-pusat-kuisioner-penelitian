@@ -12,6 +12,12 @@ class ResponseController extends Controller
     {
         $this->ensureCanRespond($request, $questionnaire);
 
+        if (blank($questionnaire->external_url)) {
+            return redirect()
+                ->route('public.questionnaires.show', $questionnaire)
+                ->with('error', 'Tautan kuesioner belum tersedia. Hubungi penyusun kuesioner.');
+        }
+
         return redirect()->away($questionnaire->external_url);
     }
 

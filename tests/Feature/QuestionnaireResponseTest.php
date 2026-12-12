@@ -58,4 +58,27 @@ class QuestionnaireResponseTest extends TestCase
             ->get(route('fill.show', $questionnaire))
             ->assertForbidden();
     }
+
+    public function test_owner_sees_a_notice_instead_of_the_fill_button(): void
+    {
+        $owner = User::factory()->create();
+        $questionnaire = Questionnaire::factory()->active()->for($owner)->create();
+
+        $this->actingAs($owner)
+            ->get(route('public.questionnaires.show', $questionnaire))
+            ->assertOk()
+            ->assertDontSee(route('fill.show', $questionnaire))
+            ->assertSee('tidak dapat mengisinya sendiri');
+    }
+
+    public function test_questionnaire_without_external_url_redirects_back_with_an_error(): void
+    {
+        $questionnaire = Questionnaire::factory()->active()->create(['external_url' => '']);
+        $student = User::factory()->create();
+
+        $this->actingAs($student)
+            ->get(route('fill.show', $questionnaire))
+            ->assertRedirect(route('public.questionnaires.show', $questionnaire))
+            ->assertSessionHas('error');
+    }
 }

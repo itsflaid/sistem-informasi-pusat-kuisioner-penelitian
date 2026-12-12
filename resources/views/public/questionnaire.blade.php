@@ -18,9 +18,19 @@
                             <dt class="col-sm-4">Batas waktu</dt>
                             <dd class="col-sm-8">{{ $questionnaire->deadline_at->translatedFormat('d F Y') }}</dd>
                         </dl>
+                        @if (session('error'))
+                            <div class="alert alert-danger" role="alert">{{ session('error') }}</div>
+                        @endif
                         @auth
-                            <a class="btn btn-primary" href="{{ route('fill.show', ['questionnaire' => $questionnaire->slug]) }}">Isi kuesioner</a>
-                            <p class="small text-muted mt-3 mb-0">Kamu akan diarahkan ke platform kuesioner eksternal.</p>
+                            @if ($questionnaire->user_id === auth()->id())
+                                <p class="alert alert-info mb-0">Ini kuesioner milik Anda, jadi Anda tidak dapat mengisinya sendiri. Bagikan halaman ini kepada calon responden.</p>
+                                @if ($questionnaire->external_url)
+                                    <a class="btn btn-outline-primary mt-3" href="{{ $questionnaire->external_url }}" target="_blank" rel="noopener noreferrer">Buka tautan kuesioner</a>
+                                @endif
+                            @else
+                                <a class="btn btn-primary" href="{{ route('fill.show', ['questionnaire' => $questionnaire->slug]) }}">Isi kuesioner</a>
+                                <p class="small text-muted mt-3 mb-0">Kamu akan diarahkan ke platform kuesioner eksternal.</p>
+                            @endif
                         @else
                             <a class="btn btn-primary" href="{{ route('login') }}">Masuk untuk mengisi</a>
                         @endauth
